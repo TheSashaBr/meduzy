@@ -67,10 +67,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-content: space-between;
   border-bottom: 1px solid #ffffff40;
 }
-.brand { display: inline-flex; gap: 11px; align-items: center; }
-.brand span { font: 700 24px/1 var(--display); letter-spacing: -.045em; }
-.mark { width: 38px; height: 38px; filter: invert(1); }
-.brand picture { mix-blend-mode: screen; border-radius: 50%; overflow: hidden; }
+.brand { display: block; mix-blend-mode: screen; }
+.brand img { height: calc(var(--nav-height) - 16px); width: auto; filter: invert(1); }
 .burger, .social-icon {
   display: inline-flex;
   position: relative;
@@ -142,9 +140,18 @@ h1 img { width: 100%; }
 /* Main sections */
 .wrap { width: min(calc(100% - var(--gutter) * 2), 1280px); margin-inline: auto; }
 .section { padding-block: clamp(60px, 7.5vw, 126px); border-bottom: 1px solid var(--line); }
-h2, h3 { font-family: var(--display); text-transform: uppercase; }
-h2 { font-size: calc(clamp(46px, 6vw, 88px) / 1.5); letter-spacing: -.045em; line-height: 1.05; margin-bottom: clamp(28px, 4vw, 56px); }
-h3 { font-size: clamp(28px, 3.25vw, 50px); letter-spacing: -.035em; line-height: 1.18; }
+h2 {
+  font-family: var(--display);
+  font-size: calc(clamp(46px, 6vw, 88px) / 1.5);
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+h3 {
+  font: 400 clamp(26px, 2.8vw, 40px)/1.2 Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
 .about { position: relative; overflow: hidden; background: var(--bg-2); }
 .about::before { content: ""; position: absolute; inset: 0; background: url("assets/favicon.png") no-repeat right -58px bottom -85px / 360px; opacity: .045; }
 .about-grid, .concert-grid, .contact-grid, .pair { display: grid; }
@@ -153,7 +160,7 @@ h3 { font-size: clamp(28px, 3.25vw, 50px); letter-spacing: -.035em; line-height:
 .about-text strong { font-weight: 600; color: var(--text); }
 .about-text p + p { margin-top: 1em; }
 .pair { gap: 48px; }
-.release h3 { font-size: clamp(23px, 5.9vw, 38px); }
+.release h3 { font-size: clamp(19px, 5.3vw, 32px); text-wrap: balance; }
 .sleeve { position: relative; margin-bottom: 22px; background: var(--bg-2); transition: transform .24s; }
 .sleeve img { width: 100%; object-fit: contain; }
 .polaroid { transform: rotate(-1.3deg); box-shadow: 1px 12px 26px #0008; }
@@ -192,14 +199,11 @@ h3 { font-size: clamp(28px, 3.25vw, 50px); letter-spacing: -.035em; line-height:
 .email { display: inline-flex; gap: 8px; align-items: center; color: var(--paper); font-size: clamp(21px, 2.8vw, 40px); line-height: 1.3; letter-spacing: -.04em; border-bottom: 1px solid var(--muted); }
 .contact-socials .social-icon { border-radius: 50%; border: 1px solid #726e66; }
 .note { max-width: 580px; color: var(--muted); margin-top: 12px; font-size: 12px; line-height: 1.55; }
-footer { padding-block: 30px; }
-.footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
-.footer-row { justify-content: space-between; font-size: 14px; }
-.footer-links a { padding-block: 8px; }
+footer { padding-block: 30px; font-size: 14px; }
 @media (min-width: 700px) {
   :root { --nav-height: 80px; }
   h1 { width: min(53vw, 705px, 77svh); bottom: 8%; }
-  .release h3 { font-size: clamp(23px, 2.85vw, 42px); }
+  .release h3 { font-size: clamp(18px, 2.55vw, 36px); }
   .pair, .contact-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(28px, 5vw, 80px); }
   .about-grid, .concert-grid { grid-template-columns: 1fr 2fr; gap: 6vw; }
   .about-grid h2, .concert-grid h2 { margin: 0; }
@@ -210,8 +214,6 @@ footer { padding-block: 30px; }
 @media (min-width: 860px) {
   .mast-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .brand { justify-self: start; }
-  .brand span { font-size: 27px; }
-  .mark { width: 41px; height: 41px; }
   .burger { display: none; }
   #navigation, .open #navigation { display: flex; position: static; align-items: center; gap: clamp(18px, 2.3vw, 42px); padding: 0; background: none; overflow: visible; }
   #navigation a { border: 0; padding-block: 16px; font: 600 12px/1.4 Inter, sans-serif; letter-spacing: .085em; text-transform: uppercase; }
@@ -230,7 +232,7 @@ footer { padding-block: 30px; }
   a:hover { color: var(--paper); }
   .contact-socials a:hover { background: var(--text); color: var(--bg); }
   .shows .text-link:hover { background: var(--bg); color: var(--paper); }
-  #navigation a:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  #navigation a:hover { text-decoration: underline; text-underline-offset: 6px; }
   h1:hover img { animation: glitch .22s ease-out; }
   .release:hover .sleeve { transform: rotate(1deg); }
   .release:hover .polaroid { transform: rotate(-2.2deg); }
