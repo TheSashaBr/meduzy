@@ -67,8 +67,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-content: space-between;
   border-bottom: 1px solid #ffffff40;
 }
-.brand { display: block; mix-blend-mode: screen; }
-.brand img { height: calc(var(--nav-height) - 16px); width: auto; filter: invert(1); }
+.brand { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; mix-blend-mode: screen; }
+.brand img { filter: invert(1); }
+.mark { width: 38px; border-radius: 50%; }
+.wordmark { width: 86px; }
 .burger, .social-icon {
   display: inline-flex;
   position: relative;
@@ -214,6 +216,8 @@ footer { padding-block: 30px; font-size: 14px; }
 @media (min-width: 860px) {
   .mast-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .brand { justify-self: start; }
+  .mark { width: 41px; }
+  .wordmark { width: 96px; }
   .burger { display: none; }
   #navigation, .open #navigation { display: flex; position: static; align-items: center; gap: clamp(18px, 2.3vw, 42px); padding: 0; background: none; overflow: visible; }
   #navigation a { border: 0; padding-block: 16px; font: 600 12px/1.4 Inter, sans-serif; letter-spacing: .085em; text-transform: uppercase; }
