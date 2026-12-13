@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
   <title>МЕДУЗЫ — рок-группа из Волгограда</title>
-  <meta name="description" content="МЕДУЗЫ — рок-группа из Волгограда. Слушайте EP «Верните мой 2027» и «Друг». Концерты, состав и контакты для букинга.">
+  <meta name="description" content="Официальный сайт рок-группы «Медузы» из Волгограда. Слушайте EP «Верните мой 2027» и «Друг», смотрите афишу концертов. Состав группы и контакты для букинга.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://meduzyrock.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="МЕДУЗЫ">
+  <meta property="og:url" content="https://meduzyrock.com/">
   <meta property="og:title" content="МЕДУЗЫ — рок-группа из Волгограда">
-  <meta property="og:description" content="Релизы, концерты, состав и контакты группы МЕДУЗЫ.">
-  <!-- После публикации укажите полный HTTPS-адрес обложки на вашем хостинге. -->
-  <meta property="og:image" content="assets/cover-2027.png">
+  <meta property="og:description" content="Официальный сайт группы «Медузы». Концерты, EP «Верните мой 2027» и «Друг», состав и контакты для букинга.">
+  <meta property="og:image" content="https://meduzyrock.com/assets/cover-2027.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1100">
   <meta property="og:image:height" content="1100">
   <meta property="og:image:alt" content="Обложка EP «Верните мой 2027»">
@@ -21,13 +25,57 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicGroup",
-    "name": "МЕДУЗЫ",
-    "genre": "Рок",
-    "foundingDate": "2024",
-    "foundingLocation": {"@type": "City", "name": "Волгоград"},
-    "member": [{"@type": "Person", "name": "Евгений Койч"}, {"@type": "Person", "name": "Михаил Оншин"}],
-    "sameAs": ["https://t.me/meduzyrock", "https://vk.ru/meduzyrock", "https://www.instagram.com/meduzyrock"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://meduzyrock.com/#website",
+        "url": "https://meduzyrock.com/",
+        "name": "МЕДУЗЫ",
+        "inLanguage": "ru",
+        "about": {"@id": "https://meduzyrock.com/#band"},
+        "publisher": {"@id": "https://meduzyrock.com/#band"}
+      },
+      {
+        "@type": "MusicGroup",
+        "@id": "https://meduzyrock.com/#band",
+        "name": "МЕДУЗЫ",
+        "url": "https://meduzyrock.com/",
+        "description": "«МЕДУЗЫ» — российская рок-группа из Волгограда, основанная в 2024 году двумя участниками легендарной medusa’scream.",
+        "image": "https://meduzyrock.com/assets/band-photo1.jpg",
+        "genre": "Рок",
+        "foundingDate": "2024",
+        "foundingLocation": {"@type": "City", "name": "Волгоград"},
+        "member": [
+          {"@type": "Person", "name": "Евгений Койч"},
+          {"@type": "Person", "name": "Михаил Оншин"}
+        ],
+        "sameAs": [
+          "https://t.me/meduzyrock",
+          "https://vk.ru/meduzyrock",
+          "https://www.instagram.com/meduzyrock"
+        ],
+        "album": [
+          {
+            "@type": "MusicAlbum",
+            "name": "Верните мой 2027",
+            "albumReleaseType": "https://schema.org/EPRelease",
+            "byArtist": {"@id": "https://meduzyrock.com/#band"},
+            "datePublished": "2026",
+            "image": "https://meduzyrock.com/assets/cover-2027.png",
+            "url": "https://band.link/fWmio"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Друг",
+            "albumReleaseType": "https://schema.org/EPRelease",
+            "byArtist": {"@id": "https://meduzyrock.com/#band"},
+            "datePublished": "2025",
+            "image": "https://meduzyrock.com/assets/cover-drug.jpg",
+            "url": "https://band.link/meduzydrug"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
