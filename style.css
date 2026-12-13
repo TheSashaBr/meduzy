@@ -143,8 +143,7 @@ h1 img { width: 100%; }
 .wrap { width: min(calc(100% - var(--gutter) * 2), 1280px); margin-inline: auto; }
 .section { padding-block: clamp(60px, 7.5vw, 126px); border-bottom: 1px solid var(--line); }
 h2, h3 { font-family: var(--display); text-transform: uppercase; }
-h2 { font-size: clamp(46px, 6vw, 88px); letter-spacing: -.045em; line-height: 1.05; margin-bottom: clamp(28px, 4vw, 56px); }
-.section:not(.contacts) h2 { font-size: calc(clamp(46px, 6vw, 88px) / 1.5); }
+h2 { font-size: calc(clamp(46px, 6vw, 88px) / 1.5); letter-spacing: -.045em; line-height: 1.05; margin-bottom: clamp(28px, 4vw, 56px); }
 h3 { font-size: clamp(28px, 3.25vw, 50px); letter-spacing: -.035em; line-height: 1.18; }
 .about { position: relative; overflow: hidden; background: var(--bg-2); }
 .about::before { content: ""; position: absolute; inset: 0; background: url("assets/favicon.png") no-repeat right -58px bottom -85px / 360px; opacity: .045; }
