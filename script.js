@@ -2,7 +2,14 @@
 
 // Один объект на концерт. date — дата в формате ГГГГ-ММ-ДД,
 // city — город, venue — площадка, ticketUrl — полный адрес страницы билетов.
-const shows = [];
+const shows = [
+  {
+    date: '2027-02-07',
+    city: 'Волгоград',
+    venue: 'Феррум',
+    ticketUrl: ''
+  }
+];
 
 function renderShows(entries) {
   const list = document.createElement('ul');
@@ -20,7 +27,10 @@ function renderShows(entries) {
     item.className = 'show';
     const time = document.createElement('time');
     time.dateTime = show.date;
-    time.textContent = dateFormat.format(date);
+    time.textContent = dateFormat.formatToParts(date)
+      .filter(part => part.type !== 'literal')
+      .map(part => part.value)
+      .join(' ');
 
     const place = document.createElement('div');
     const city = document.createElement('strong');
@@ -42,7 +52,15 @@ function renderShows(entries) {
     list.append(item);
   }
 
-  if (list.childElementCount) document.getElementById('show-content').replaceChildren(list);
+  const content = document.getElementById('show-content');
+  if (list.childElementCount) {
+    content.replaceChildren(list);
+  } else {
+    const message = document.createElement('p');
+    message.className = 'empty-message';
+    message.textContent = 'Пока концертов нет.';
+    content.replaceChildren(message);
+  }
 }
 
 renderShows(shows);
