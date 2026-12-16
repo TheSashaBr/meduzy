@@ -1,13 +1,13 @@
 'use strict';
 
 // Один объект на концерт. date — дата в формате ГГГГ-ММ-ДД,
-// city — город, venue — площадка, ticketUrl — полный адрес страницы билетов.
+// city — город, venue — площадка, ticketUrl — адрес билетов или ссылка #ticketscloud:.
 const shows = [
   {
     date: '2027-02-07',
     city: 'Волгоград',
     venue: 'Феррум',
-    ticketUrl: ''
+    ticketUrl: '#ticketscloud:event=6b2139a95afe408c1f5353f9&token=eyJhbGciOiJIUzI1NiIsImlzcyI6InRpY2tldHNjbG91ZC5ydSIsInR5cCI6IkpXVCJ9.eyJwIjoiNjljMTRiN2NkYjk0OTE5MDEyNjJiZGVmIn0.Vjjc7p13xVgONUwbHpTmN4Fxb4Om2uL0eIIr2S7MsqY&lang=ru'
   }
 ];
 
@@ -40,13 +40,26 @@ function renderShows(entries) {
     place.append(city, venue);
     item.append(time, place);
 
-    if (typeof show.ticketUrl === 'string' && /^https?:\/\//i.test(show.ticketUrl)) {
+    const url = show.ticketUrl;
+    if (typeof url === 'string' && /^(https?:\/\/|#ticketscloud:)/i.test(url)) {
       const tickets = document.createElement('a');
-      tickets.href = show.ticketUrl;
-      tickets.target = '_blank';
-      tickets.rel = 'noopener';
-      tickets.className = 'text-link';
-      tickets.textContent = 'Билеты ↗';
+      tickets.className = 'ticket-button';
+      tickets.textContent = 'Купить билет';
+      tickets.setAttribute('href', url);
+      if (url.startsWith('#ticketscloud:')) {
+        const params = new URLSearchParams(url.slice('#ticketscloud:'.length));
+        tickets.dataset.tcEvent = params.get('event');
+        tickets.dataset.tcToken = params.get('token');
+        tickets.dataset.tcLang = params.get('lang') || 'ru';
+        tickets.addEventListener('click', event => {
+          if (window.ticketsCloudWidget) return;
+          event.preventDefault();
+          location.assign('https://ticketscloud.com/v1/widgets/common?' + params);
+        });
+      } else {
+        tickets.target = '_blank';
+        tickets.rel = 'noopener';
+      }
       item.append(tickets);
     }
     list.append(item);
@@ -64,6 +77,12 @@ function renderShows(entries) {
 }
 
 renderShows(shows);
+
+if (document.querySelector('[data-tc-event]')) {
+  const widget = document.createElement('script');
+  widget.src = 'https://ticketscloud.com/static/scripts/widget/tcwidget.js';
+  document.head.append(widget);
+}
 
 const header = document.querySelector('.masthead');
 const burger = document.querySelector('.burger');
